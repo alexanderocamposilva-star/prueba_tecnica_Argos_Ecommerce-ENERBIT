@@ -1,0 +1,77 @@
+syntax = "proto3";
+
+package user;
+
+option go_package = "./proto";
+
+// Estructura de un usuario
+message User {
+    string id = 1;
+    string username = 2;
+    string email = 3;
+    string created_at = 4;
+    string updated_at = 5;
+}
+
+// Mensajes para las operaciones CRUD
+
+message CreateUserRequest {
+    string username = 1;
+    string email = 2;
+    string password = 3;
+}
+
+message GetUserRequest {
+    string id = 1;
+}
+
+message UpdateUserRequest {
+    string id = 1;
+    string username = 2;
+    string email = 3;
+}
+
+message DeleteUserRequest {
+    string id = 1;
+}
+
+// Mensajes para autenticación y validación
+
+message AuthRequest {
+    string email = 1;
+    string password = 2;
+}
+
+message AuthResponse {
+    string token = 1; // Podría ser un JWT en una implementación real
+    bool authenticated = 2;
+}
+
+message ValidateUserRequest {
+    string id = 1;
+}
+
+message ValidateUserResponse {
+    bool valid = 1;
+    User user = 2;
+}
+
+// Respuestas estándar
+
+message UserResponse {
+    User user = 1;
+}
+
+message DeleteUserResponse {
+    string message = 1;
+}
+
+// Definición del servicio UserService
+service UserService {
+    rpc CreateUser(CreateUserRequest) returns (UserResponse);
+    rpc GetUser(GetUserRequest) returns (UserResponse);
+    rpc UpdateUser(UpdateUserRequest) returns (UserResponse);
+    rpc DeleteUser(DeleteUserRequest) returns (DeleteUserResponse);
+    rpc AuthenticateUser(AuthRequest) returns (AuthResponse);
+    rpc ValidateUser(ValidateUserRequest) returns (ValidateUserResponse);
+}
